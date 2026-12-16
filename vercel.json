@@ -40,6 +40,19 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/ops(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "crons": [

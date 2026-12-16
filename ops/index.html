@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dashboard | Sensoria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ops/ops.css">
+</head>
+<body>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<!-- PIN screen -->
+<main id="login" class="login" hidden>
+  <div class="pin-card">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong>Sensoria</strong><small>Private operations</small></span>
+    </div>
+    <h1>Welcome back.</h1>
+    <p class="muted">Tap your PIN to open the dashboard.</p>
+    <div class="dots" id="pin-dots" aria-live="polite"></div>
+    <p class="pin-msg" id="pin-msg">Enter your access PIN</p>
+    <div class="pad" id="pad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" data-k="clear" class="ghost">Clear</button><button type="button" data-k="0">0</button><button type="button" data-k="back" class="ghost" aria-label="Delete">&#9003;</button>
+    </div>
+    <p class="fine">&#128274; This device stays signed in for 12 hours</p>
+  </div>
+</main>
+
+<!-- Dashboard -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span><strong>Sensoria</strong><small>Private operations</small></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#/" data-tab="overview">Overview</a>
+      <a href="#/inbox" data-tab="inbox">Inbox</a>
+      <a href="#/clients" data-tab="clients">Clients</a>
+      <a href="#/sessions" data-tab="sessions">Sessions</a>
+    </nav>
+    <button type="button" class="lock" id="lock">Lock</button>
+  </header>
+  <main class="view" id="view" aria-live="polite"></main>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div>
+
+<script src="/ops/ops.js"></script>
+</body>
+</html>

@@ -27,6 +27,7 @@ pricing, and testimonials are still placeholders.
 - `styles.css` — shared styles for all pages
 - `script.js` — mobile nav, dropdown, FAQ accordion, intake form submit
 - `api/intake.js` — serverless function behind the contact form
+- `ops/` + `api/ops.js` — Claire's private dashboard at `/ops` (PIN login, see below)
 - `supabase/migrations/` — schema for the Sensoria Supabase project
 - `docs/env-vars.md` — required environment variables and the data flow
 - `vercel.json` — clean URLs and security headers
@@ -42,10 +43,26 @@ Tests stub Supabase and Resend, so they need no credentials and no network:
 node --test tests/*.test.mjs
 ```
 
+## Ops dashboard (`/ops`)
+
+www.sensoriacoaching.com/ops is Claire's private dashboard, built to match the
+8 Lakes one: a PIN unlocks the device for 12 hours. It has an overview (counts,
+messages waiting, next sessions), the enquiry inbox with status changes, a page
+per client with notes and a timeline, and sessions with private notes.
+
+The page holds no keys; everything goes through `api/ops.js` with the service
+role key. Wrong PINs are counted in `ops_login_attempts`: 10 wrong in 15
+minutes locks it for everyone until the window passes.
+
+To switch it on (Claire, once):
+1. Supabase → SQL Editor → run `supabase/migrations/0005_ops_login_attempts.sql`
+2. Vercel → Settings → Environment Variables → add `OPS_PIN` (6 digits), then redeploy
+
+Changing `OPS_PIN` signs every device out.
+
 ## Still to do before launch
 - Remove the three `noindex` tags and open up `robots.txt`
 - Write `llms.txt`, the sitemap and JSON-LD from the real copy
-- Build the ops dashboard as a separate app against this database
 - Real bio, credentials, and photo for Claire
 - Claire's own words for the "where the name comes from" section
 - Real pricing for the three offerings

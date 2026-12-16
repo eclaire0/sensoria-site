@@ -14,6 +14,8 @@ SUPABASE_SERVICE_ROLE_KEY=
 RESEND_API_KEY=
 EMAIL_FROM="Sensoria <hello@yourdomain.com>"
 INTERNAL_NOTIFICATION_EMAILS=claire@example.com
+OPS_PIN=            # 4-8 digits, 6 recommended: unlocks /ops
+OPS_SESSION_SECRET= # optional: signs the /ops cookie (defaults to one derived from the service role key)
 ```
 
 Notes:
@@ -45,6 +47,8 @@ SQL Editor → paste → Run:
 
 1. `0001_sensoria_schema.sql` — the tables
 2. `0002_service_role_grants.sql` — table privileges for `service_role`
+3. `0003`, `0004` — enquiry readability
+4. `0005_ops_login_attempts.sql` — PIN lockout for the `/ops` dashboard (it refuses all logins without it)
 
 The second one is not optional. `service_role` bypasses row level security, but
 that is separate from being allowed to touch a table at all, and tables created
